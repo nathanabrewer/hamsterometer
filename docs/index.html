@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamsterometer: see how hard your Mac works</title>
+<meta name="description" content="A free menu bar monitor for macOS: one bar per core, a plain-words verdict on what is limiting your Mac, and up to 30 days of CPU, GPU and memory history.">
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --card: #f5f5f7; --accent: #257de0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #191919; --fg: #f5f5f7; --muted: #a1a1a6; --card: #232323; --accent: #338ced; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 72px; }
+  header { display: flex; align-items: center; gap: 20px; }
+  header img { width: 96px; height: 96px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+  .tagline { font-size: 21px; color: var(--muted); margin: 6px 0 0; }
+  .actions { margin: 28px 0 40px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .button { display: inline-block; padding: 10px 20px; border-radius: 980px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  .button.secondary { background: var(--card); color: var(--fg); }
+  .shots { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: start; }
+  .shots img, .wide img { width: 100%; height: auto; border-radius: 12px; display: block; }
+  .wide { margin-top: 24px; }
+  h2 { font-size: 26px; margin: 56px 0 12px; letter-spacing: -0.01em; }
+  ul { padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
+  footer a, p a { color: var(--accent); }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>Hamsterometer</h1>
+      <p class="tagline">See how hard your Mac works, and what is holding it back.</p>
+    </div>
+  </header>
+
+  <div class="actions">
+    <a class="button" href="https://github.com/nathanabrewer/hamsterometer/issues">Support</a>
+    <a class="button secondary" href="privacy">Privacy</a>
+  </div>
+
+  <div class="shots">
+    <img src="popover.png" alt="The menu bar popover: a verdict, CPU, GPU, memory and load tiles, per-core bars and history charts">
+    <img src="dashboard.png" alt="The dashboard: CPU history, core types, a heatmap of every core over time, time at load, memory composition, disk and network">
+  </div>
+
+  <h2>What it shows</h2>
+  <ul>
+    <li><strong>Menu bar:</strong> one thin bar per core, grouped by core type, next to CPU, GPU and memory percentages.</li>
+    <li><strong>A verdict in plain words</strong> from the last few seconds: Plenty of headroom, Moderate load, Busy, CPU maxed out, Single-thread bound, GPU maxed out, Memory-bound or Running hot.</li>
+    <li><strong>Cores over time:</strong> a heatmap with one row per core. A solid block means every core was busy; a few bright rows mean the work isn't spreading out.</li>
+    <li><strong>Time at load:</strong> how long the CPU spent at each tenth of its capacity, and how much of the time it was saturated or idle.</li>
+    <li><strong>Sessions:</strong> record a build, render or test run and see how well it used the machine.</li>
+    <li><strong>Memory</strong> as Activity Monitor defines it, with memory pressure, swap and swap-out rate.</li>
+    <li><strong>GPU, disk and network</strong> rates, load average and thermal state, with history up to 30 days.</li>
+    <li><strong>Desktop widgets</strong> in three sizes.</li>
+  </ul>
+
+  <div class="wide"><img src="widgets.png" alt="Small, medium and large desktop widgets"></div>
+
+  <h2>Privacy</h2>
+  <p>Hamsterometer has no account, no analytics and no tracking, and it makes no network requests. Everything it measures stays on your Mac. <a href="privacy">Read the privacy policy.</a></p>
+
+  <footer>
+    Requires macOS 14 or later. Source code published for review on <a href="https://github.com/nathanabrewer/hamsterometer">GitHub</a>.
+  </footer>
+</main>
+</body>
+</html>

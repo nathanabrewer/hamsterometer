@@ -45,6 +45,9 @@ targets:
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         LSUIElement: true
         NSPrincipalClass: NSApplication
+        # The app uses no encryption beyond what macOS provides, so App Store
+        # Connect needs no export compliance answers for each build.
+        ITSAppUsesNonExemptEncryption: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nathanabrewer.hamsterometer

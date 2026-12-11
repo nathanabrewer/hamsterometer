@@ -85,21 +85,36 @@ and the IODeviceTree `cpus` node (core types). No private APIs are used, so
 there is no CPU frequency, power draw or temperature: those need private
 IOReport/SMC access that the App Store does not allow.
 
-## Publishing to the Mac App Store
+## Mac App Store releases
 
-1. In Xcode → Settings → Accounts, sign in with the personal Apple ID
-   (team `2T95U247C9`).
-2. Run `make project`, open `Hamsterometer.xcodeproj`, choose the **Hamsterometer**
-   scheme, then **Product → Archive**. Automatic signing will create the
-   App IDs `com.nathanabrewer.hamsterometer` and `com.nathanabrewer.hamsterometer.widget`
-   and an Apple Distribution profile.
-3. In App Store Connect, create the app as Free in the Utilities category.
-   Under App Privacy, choose **Data Not Collected**; the privacy manifest
-   declares only UserDefaults and elapsed-time APIs. Use the dashboard's
-   **Save Image…** for screenshots.
-4. No app named Hamsterometer was on the store when the name was chosen
-   (December 2026), but App Store Connect makes the final call. The display
-   name is `CFBundleDisplayName` in `project.yml`.
+Everything is scripted against the App Store Connect API; Xcode's UI is not
+needed. The API key is read from `ASC_KEY_ID`, `ASC_ISSUER_ID` and
+`ASC_KEY_PATH`, or from a file of those lines named by `ASC_ENV`.
+
+1. Raise `MARKETING_VERSION` (and always `CURRENT_PROJECT_VERSION`) in
+   `project.yml`. For a new version, create it in App Store Connect first.
+2. `scripts/appstore.py profiles` downloads the Mac App Store provisioning
+   profiles into `build/signing/`, creating the App IDs and profiles if
+   needed.
+3. `scripts/appstore-package.sh` builds the sandboxed variant (Apple silicon
+   and Intel), signs it with the team's Apple Distribution certificate and
+   packs `build/AppStore/Hamsterometer.pkg` with the Mac Installer
+   Distribution certificate. The first time a certificate's key is used,
+   macOS asks to allow `codesign` or `productbuild`; choose **Always Allow**.
+4. `scripts/appstore.py upload build/AppStore/Hamsterometer.pkg`, then
+   `scripts/appstore.py attach <build number>` waits for processing and
+   selects the build.
+5. `scripts/appstore.py metadata` pushes the store text in
+   `AppStore/metadata.json`. For screenshots, capture the sandboxed build
+   with `--snapshot` (below), run
+   `swift scripts/make-store-screenshots.swift <Snapshots folder> build/store-screenshots`,
+   then `scripts/appstore.py screenshots build/store-screenshots`.
+6. `scripts/appstore.py submit` sends the version for review. It is released
+   automatically once approved.
+
+The privacy policy and landing page are served by GitHub Pages from `docs/`
+(<https://nathanabrewer.github.io/hamsterometer/>). Support requests go to
+GitHub Issues. App Privacy in App Store Connect is **Data Not Collected**.
 
 ## Project layout
 
@@ -108,7 +123,9 @@ HamsterometerKit/  Swift package: samplers, history tiers, verdicts (tested with
 App/               Menu bar app: status item renderer, popover, dashboard, settings
 Widget/            WidgetKit extension
 Shared/            Palette, sparkline and widget views used by both targets
-scripts/           Icon generator and signing script
+scripts/           Icon and store screenshot generators, signing, App Store packaging and API steps
+AppStore/          Store listing text (metadata.json)
+docs/              Screenshots, landing page and privacy policy (GitHub Pages)
 project.yml        XcodeGen spec; Hamsterometer.xcodeproj is generated from it
 ```
 

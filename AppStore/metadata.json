@@ -1,0 +1,16 @@
+{
+  "name": "Hamsterometer",
+  "subtitle": "See how hard your Mac works",
+  "description": "Hamsterometer answers one question: how much of your Mac are you actually using?\n\nIt sits in the menu bar as one thin bar per CPU core, grouped by core type, next to your GPU and memory. Click it for live charts, or open the dashboard for up to 30 days of history.\n\n• A verdict in plain words from the last few seconds: Plenty of headroom, Moderate load, Busy, CPU maxed out, Single-thread bound, GPU maxed out, Memory-bound or Running hot.\n• Cores over time: a heatmap with one row per core. A solid block means every core was busy; a few bright rows mean the work isn't spreading out.\n• Time at load: how long the CPU spent at each tenth of its capacity, and how much of the time it was saturated or idle.\n• Sessions: press Record before a build, render or test run and Stop after. You get average and peak CPU, cores busy, time saturated, each core type, GPU and memory pressure for that run, so you can compare settings or tools.\n• Memory as Activity Monitor defines it (app, wired, compressed, cached and free), with memory pressure, swap and swap-out rate.\n• GPU utilization and GPU memory, disk reads and writes, network traffic, load average and thermal state.\n• Desktop widgets in small, medium and large sizes.\n• Save the dashboard as an image.\n\nHamsterometer collects nothing. It has no account, no analytics and no tracking, and makes no network requests. Its history stays on your Mac.\n\nOn Apple silicon, cores are grouped by type, so you can see when the fastest cores are saturated while the others wait.",
+  "keywords": "cpu,monitor,menu bar,cores,gpu,memory pressure,load,usage,performance,system,stats,widget,activity",
+  "promotionalText": "One bar per core in your menu bar, a plain-words verdict on what is limiting your Mac, and up to 30 days of history. Free, and it collects nothing.",
+  "supportUrl": "https://github.com/nathanabrewer/hamsterometer/issues",
+  "marketingUrl": "https://nathanabrewer.github.io/hamsterometer/",
+  "privacyPolicyUrl": "https://nathanabrewer.github.io/hamsterometer/privacy",
+  "primaryCategory": "UTILITIES",
+  "secondaryCategory": "DEVELOPER_TOOLS",
+  "releaseType": "AFTER_APPROVAL",
+  "firstVersion": "1.0.0",
+  "whatsNew": "",
+  "reviewNotes": "Hamsterometer is a menu bar app with no Dock icon. After launch, its item appears in the menu bar (\"CPU\" with a percentage and one thin bar per core). Click it for the popover with live charts. Right-click (or Control-click) it for Open Dashboard, Record Session, Settings and Quit. Opening the app again from Finder or Launchpad also shows the dashboard. The widget is added from the desktop: right-click, Edit Widgets, search for Hamsterometer. No account or sign-in is needed, and the app makes no network requests."
+}
