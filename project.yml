@@ -1,0 +1,95 @@
+name: Headroom
+options:
+  bundleIdPrefix: com.nathanabrewer
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: 2T95U247C9
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+
+packages:
+  HeadroomKit:
+    path: HeadroomKit
+
+targets:
+  Headroom:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes:
+          - "*.entitlements"
+      - path: Shared
+    dependencies:
+      - package: HeadroomKit
+      - target: HeadroomWidget
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Headroom
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        NSPrincipalClass: NSApplication
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanabrewer.headroom
+        PRODUCT_NAME: Headroom
+        # The App Store build is sandboxed. `make install` swaps in the
+        # unsandboxed variant for the copy used on this Mac, which adds the
+        # per-process list the sandbox forbids.
+        HEADROOM_ENTITLEMENTS: Headroom.entitlements
+        CODE_SIGN_ENTITLEMENTS: App/$(HEADROOM_ENTITLEMENTS)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+
+  HeadroomWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Widget
+        excludes:
+          - "*.entitlements"
+      - path: Shared
+    dependencies:
+      - package: HeadroomKit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Headroom
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanabrewer.headroom.widget
+        PRODUCT_NAME: HeadroomWidget
+        CODE_SIGN_ENTITLEMENTS: Widget/HeadroomWidget.entitlements
+        SKIP_INSTALL: YES
+
+schemes:
+  Headroom:
+    build:
+      targets:
+        Headroom: all
+    run:
+      config: Debug
+    archive:
+      config: Release
