@@ -1,4 +1,4 @@
-import HeadroomKit
+import HamsterometerKit
 import ServiceManagement
 import SwiftUI
 
@@ -37,7 +37,7 @@ struct SettingsView: View {
             } header: {
                 Text("Sampling")
             } footer: {
-                Text("At one sample per second Headroom uses about 1% of one CPU core.")
+                Text("At one sample per second Hamsterometer uses about 1% of one CPU core.")
             }
 
             Section("General") {
@@ -56,7 +56,7 @@ struct SettingsView: View {
             }
 
             Section("Widget") {
-                Text("Right-click the desktop and choose Edit Widgets…, then search for Headroom. Widgets refresh every few minutes; the menu bar is live.")
+                Text("Right-click the desktop and choose Edit Widgets…, then search for Hamsterometer. Widgets refresh every few minutes; the menu bar is live.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }

@@ -1,5 +1,5 @@
 import AppKit
-import HeadroomKit
+import HamsterometerKit
 
 /// Draws the status item as a single template image, so macOS tints it to
 /// match the menu bar (light, dark, or tinted wallpaper) on its own.
@@ -143,7 +143,7 @@ enum MenuBarRenderer {
     }
 
     private static func accessibilityText(_ monitor: Monitor) -> String {
-        guard let s = monitor.latest else { return "Headroom" }
+        guard let s = monitor.latest else { return "Hamsterometer" }
         var parts = ["CPU \(Format.percent(s.cpu))"]
         if let gpu = s.gpu { parts.append("GPU \(Format.percent(gpu))") }
         parts.append("Memory \(Format.percent(s.memory.usedFraction))")

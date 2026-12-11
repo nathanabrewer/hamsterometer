@@ -1,4 +1,4 @@
-name: Headroom
+name: Hamsterometer
 options:
   bundleIdPrefix: com.nathanabrewer
   deploymentTarget:
@@ -20,11 +20,11 @@ settings:
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
 
 packages:
-  HeadroomKit:
-    path: HeadroomKit
+  HamsterometerKit:
+    path: HamsterometerKit
 
 targets:
-  Headroom:
+  Hamsterometer:
     type: application
     platform: macOS
     sources:
@@ -33,12 +33,12 @@ targets:
           - "*.entitlements"
       - path: Shared
     dependencies:
-      - package: HeadroomKit
-      - target: HeadroomWidget
+      - package: HamsterometerKit
+      - target: HamsterometerWidget
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Headroom
+        CFBundleDisplayName: Hamsterometer
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
@@ -47,17 +47,17 @@ targets:
         NSPrincipalClass: NSApplication
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.nathanabrewer.headroom
-        PRODUCT_NAME: Headroom
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanabrewer.hamsterometer
+        PRODUCT_NAME: Hamsterometer
         # The App Store build is sandboxed. `make install` swaps in the
         # unsandboxed variant for the copy used on this Mac, which adds the
         # per-process list the sandbox forbids.
-        HEADROOM_ENTITLEMENTS: Headroom.entitlements
-        CODE_SIGN_ENTITLEMENTS: App/$(HEADROOM_ENTITLEMENTS)
+        HAMSTEROMETER_ENTITLEMENTS: Hamsterometer.entitlements
+        CODE_SIGN_ENTITLEMENTS: App/$(HAMSTEROMETER_ENTITLEMENTS)
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_NSHumanReadableCopyright: ""
 
-  HeadroomWidget:
+  HamsterometerWidget:
     type: app-extension
     platform: macOS
     sources:
@@ -66,29 +66,29 @@ targets:
           - "*.entitlements"
       - path: Shared
     dependencies:
-      - package: HeadroomKit
+      - package: HamsterometerKit
       - sdk: WidgetKit.framework
       - sdk: SwiftUI.framework
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: Headroom
+        CFBundleDisplayName: Hamsterometer
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.nathanabrewer.headroom.widget
-        PRODUCT_NAME: HeadroomWidget
-        CODE_SIGN_ENTITLEMENTS: Widget/HeadroomWidget.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanabrewer.hamsterometer.widget
+        PRODUCT_NAME: HamsterometerWidget
+        CODE_SIGN_ENTITLEMENTS: Widget/HamsterometerWidget.entitlements
         SKIP_INSTALL: YES
 
 schemes:
-  Headroom:
+  Hamsterometer:
     build:
       targets:
-        Headroom: all
+        Hamsterometer: all
     run:
       config: Debug
     archive:

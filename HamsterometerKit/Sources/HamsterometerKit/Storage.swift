@@ -1,19 +1,19 @@
 import Foundation
 
-/// Where Headroom keeps its files. The shared app-group container is used
+/// Where Hamsterometer keeps its files. The shared app-group container is used
 /// whenever the app is entitled to it, so history, sessions and the widget
 /// snapshot live in one place for both the sandboxed and unsandboxed builds.
 public enum Storage {
     /// Team-prefixed so macOS authorizes it for Developer ID and Mac App
     /// Store builds alike without a provisioning profile.
-    public static let appGroup = "2T95U247C9.com.nathanabrewer.headroom"
+    public static let appGroup = "2T95U247C9.com.nathanabrewer.hamsterometer"
 
     public static var directory: URL {
         if let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) {
             return group
         }
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Headroom", isDirectory: true)
+            .appendingPathComponent("Hamsterometer", isDirectory: true)
         try? FileManager.default.createDirectory(at: support, withIntermediateDirectories: true)
         return support
     }

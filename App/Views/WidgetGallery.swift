@@ -1,4 +1,4 @@
-import HeadroomKit
+import HamsterometerKit
 import SwiftUI
 import WidgetKit
 
@@ -16,7 +16,7 @@ struct WidgetGallery: View {
     var body: some View {
         HStack(alignment: .top, spacing: 24) {
             ForEach(Array(sizes.enumerated()), id: \.offset) { _, item in
-                HeadroomWidgetView(entry: HeadroomEntry(date: Date(), snapshot: snapshot, state: .live), family: item.0)
+                HamsterometerWidgetView(entry: HamsterometerEntry(date: Date(), snapshot: snapshot, state: .live), family: item.0)
                     .padding(16)
                     .frame(width: item.1.width, height: item.1.height)
                     .background(Palette.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))

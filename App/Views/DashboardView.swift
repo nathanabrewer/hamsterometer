@@ -1,5 +1,5 @@
 import AppKit
-import HeadroomKit
+import HamsterometerKit
 import SwiftUI
 
 struct DashboardView: View {
@@ -20,7 +20,7 @@ struct DashboardView: View {
             guard let data = await Snapshotter.render(view, width: 1180) else { return }
             let formatter = DateFormatter()
             formatter.dateFormat = "yyyy-MM-dd HH.mm"
-            Snapshotter.save(data, suggestedName: "Headroom \(formatter.string(from: Date())).png")
+            Snapshotter.save(data, suggestedName: "Hamsterometer \(formatter.string(from: Date())).png")
         }
     }
 }

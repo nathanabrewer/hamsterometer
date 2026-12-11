@@ -1,5 +1,5 @@
 import AppKit
-import HeadroomKit
+import HamsterometerKit
 import SwiftUI
 
 @MainActor
@@ -108,7 +108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         menu.addItem(withTitle: session, action: #selector(menuSession), keyEquivalent: "r").target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: "Settings…", action: #selector(menuSettings), keyEquivalent: ",").target = self
-        menu.addItem(withTitle: "Quit Headroom", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit Hamsterometer", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         statusItem.menu = menu
         statusItem.button?.performClick(nil)
         statusItem.menu = nil
@@ -177,7 +177,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         if dashboardWindow == nil {
             let controller = NSHostingController(rootView: DashboardView(actions: actions).environment(monitor))
             let window = NSWindow(contentViewController: controller)
-            window.title = "Headroom"
+            window.title = "Hamsterometer"
             window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
             window.setContentSize(NSSize(width: 1180, height: 900))
             window.isReleasedWhenClosed = false
@@ -195,7 +195,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
             let controller = NSHostingController(rootView: SettingsView().environment(monitor))
             controller.sizingOptions = .preferredContentSize
             let window = NSWindow(contentViewController: controller)
-            window.title = "Headroom Settings"
+            window.title = "Hamsterometer Settings"
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             window.delegate = self

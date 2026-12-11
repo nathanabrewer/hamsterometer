@@ -1,8 +1,8 @@
-import HeadroomKit
+import HamsterometerKit
 import SwiftUI
 import WidgetKit
 
-struct HeadroomEntry: TimelineEntry {
+struct HamsterometerEntry: TimelineEntry {
     enum State { case live, stale, empty, placeholder }
 
     let date: Date
@@ -12,8 +12,8 @@ struct HeadroomEntry: TimelineEntry {
 
 /// The widget's content. Shared with the app so the app can render
 /// previews of every size; the widget passes its family in.
-struct HeadroomWidgetView: View {
-    var entry: HeadroomEntry
+struct HamsterometerWidgetView: View {
+    var entry: HamsterometerEntry
     var family: WidgetFamily
 
     private var s: WidgetSnapshot { entry.snapshot }
@@ -23,7 +23,7 @@ struct HeadroomWidgetView: View {
             if entry.state == .empty {
                 VStack(spacing: 6) {
                     Image(systemName: "gauge.with.dots.needle.33percent").font(.title2)
-                    Text("Open Headroom to start measuring").font(.caption).multilineTextAlignment(.center)
+                    Text("Open Hamsterometer to start measuring").font(.caption).multilineTextAlignment(.center)
                 }
                 .foregroundStyle(.secondary)
             } else {
@@ -206,7 +206,7 @@ struct HeadroomWidgetView: View {
     @ViewBuilder
     private var footer: some View {
         if entry.state == .stale {
-            Text("Paused · open Headroom").font(.caption2).foregroundStyle(.secondary)
+            Text("Paused · open Hamsterometer").font(.caption2).foregroundStyle(.secondary)
         } else if family != .systemSmall {
             Text("Updated \(s.updated, style: .relative) ago").font(.caption2).foregroundStyle(.tertiary)
         }

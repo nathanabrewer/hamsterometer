@@ -1,5 +1,5 @@
 import AppKit
-import HeadroomKit
+import HamsterometerKit
 import Observation
 import WidgetKit
 

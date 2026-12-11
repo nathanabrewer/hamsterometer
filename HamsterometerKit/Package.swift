@@ -2,19 +2,19 @@
 import PackageDescription
 
 let package = Package(
-    name: "HeadroomKit",
+    name: "HamsterometerKit",
     platforms: [.macOS(.v14)],
     products: [
-        .library(name: "HeadroomKit", targets: ["HeadroomKit"]),
+        .library(name: "HamsterometerKit", targets: ["HamsterometerKit"]),
     ],
     targets: [
         .target(
-            name: "HeadroomKit",
+            name: "HamsterometerKit",
             linkerSettings: [.linkedFramework("IOKit")]
         ),
         .testTarget(
-            name: "HeadroomKitTests",
-            dependencies: ["HeadroomKit"]
+            name: "HamsterometerKitTests",
+            dependencies: ["HamsterometerKit"]
         ),
     ]
 )

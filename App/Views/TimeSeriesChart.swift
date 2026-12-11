@@ -1,4 +1,4 @@
-import HeadroomKit
+import HamsterometerKit
 import SwiftUI
 
 struct ChartSeries {

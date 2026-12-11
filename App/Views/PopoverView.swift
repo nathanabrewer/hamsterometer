@@ -1,4 +1,4 @@
-import HeadroomKit
+import HamsterometerKit
 import SwiftUI
 
 @MainActor
@@ -159,7 +159,7 @@ struct PopoverView: View {
                 Button(action: actions.openSettings) { Image(systemName: "gearshape") }
                     .help("Settings")
                 Button(action: actions.quit) { Image(systemName: "power") }
-                    .help("Quit Headroom")
+                    .help("Quit Hamsterometer")
             }
             .controlSize(.small)
         }

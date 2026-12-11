@@ -1,5 +1,5 @@
 import AppKit
-import HeadroomKit
+import HamsterometerKit
 import SwiftUI
 
 /// Renders live views to PNG: backs "Save Image…" in the dashboard, and the

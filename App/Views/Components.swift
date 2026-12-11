@@ -1,4 +1,4 @@
-import HeadroomKit
+import HamsterometerKit
 import SwiftUI
 
 /// A titled panel with the chart surface behind it.

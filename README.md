@@ -1,4 +1,4 @@
-# Headroom
+# Hamsterometer
 
 A free macOS menu bar monitor that answers one question: **how much of this Mac
 am I actually using?** It charts CPU, every core, GPU, memory pressure, disk and
@@ -62,7 +62,7 @@ Click the menu bar item for the popover. Right-click it for the menu
 Finder or Spotlight shows the dashboard.
 
 To add the widget, right-click the desktop, choose **Edit Widgets…**, and
-search for Headroom. Widgets are snapshots that macOS refreshes every few
+search for Hamsterometer. Widgets are snapshots that macOS refreshes every few
 minutes; the menu bar and the popover are live.
 
 ## Two variants
@@ -74,7 +74,7 @@ minutes; the menu bar and the popover are live.
 | Everything else | same | same |
 
 Both variants share history, sessions and settings through the app-group
-container `2T95U247C9.com.nathanabrewer.headroom`.
+container `2T95U247C9.com.nathanabrewer.hamsterometer`.
 
 Every metric except per-process CPU works inside the App Sandbox; this was
 checked directly. Sources: `host_processor_info` (per-core ticks),
@@ -89,29 +89,30 @@ IOReport/SMC access that the App Store does not allow.
 
 1. In Xcode → Settings → Accounts, sign in with the personal Apple ID
    (team `2T95U247C9`).
-2. Run `make project`, open `Headroom.xcodeproj`, choose the **Headroom**
+2. Run `make project`, open `Hamsterometer.xcodeproj`, choose the **Hamsterometer**
    scheme, then **Product → Archive**. Automatic signing will create the
-   App IDs `com.nathanabrewer.headroom` and `com.nathanabrewer.headroom.widget`
+   App IDs `com.nathanabrewer.hamsterometer` and `com.nathanabrewer.hamsterometer.widget`
    and an Apple Distribution profile.
 3. In App Store Connect, create the app as Free in the Utilities category.
    Under App Privacy, choose **Data Not Collected**; the privacy manifest
    declares only UserDefaults and elapsed-time APIs. Use the dashboard's
    **Save Image…** for screenshots.
-4. "Headroom" may already be taken on the store. The display name is
-   `CFBundleDisplayName` in `project.yml`.
+4. No app named Hamsterometer was on the store when the name was chosen
+   (December 2026), but App Store Connect makes the final call. The display
+   name is `CFBundleDisplayName` in `project.yml`.
 
 ## Project layout
 
 ```
-HeadroomKit/   Swift package: samplers, history tiers, verdicts (tested with `swift test`)
-App/           Menu bar app: status item renderer, popover, dashboard, settings
-Widget/        WidgetKit extension
-Shared/        Palette, sparkline and widget views used by both targets
-scripts/       Icon generator and signing script
-project.yml    XcodeGen spec; Headroom.xcodeproj is generated from it
+HamsterometerKit/  Swift package: samplers, history tiers, verdicts (tested with `swift test`)
+App/               Menu bar app: status item renderer, popover, dashboard, settings
+Widget/            WidgetKit extension
+Shared/            Palette, sparkline and widget views used by both targets
+scripts/           Icon generator and signing script
+project.yml        XcodeGen spec; Hamsterometer.xcodeproj is generated from it
 ```
 
-`open /Applications/Headroom.app --args --snapshot 30 [--appearance dark|light]`
+`open /Applications/Hamsterometer.app --args --snapshot 30 [--appearance dark|light]`
 captures the menu bar item, popover, dashboard, settings and widgets as PNGs
 into the app-group container's `Snapshots` folder after 30 seconds of
 sampling. This is how the images above were made.

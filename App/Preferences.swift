@@ -1,5 +1,5 @@
 import Foundation
-import HeadroomKit
+import HamsterometerKit
 import Observation
 
 @MainActor @Observable

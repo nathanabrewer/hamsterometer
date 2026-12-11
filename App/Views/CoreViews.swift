@@ -1,4 +1,4 @@
-import HeadroomKit
+import HamsterometerKit
 import SwiftUI
 
 /// Cores × time heatmap: one row per core, grouped by tier, one column per
