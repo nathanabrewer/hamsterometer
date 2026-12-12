@@ -11,7 +11,8 @@ permalink: /privacy
 
 Hamsterometer ("the app") has no account, no server, no analytics, no
 advertising and no tracking. It makes no network requests. Nothing it
-measures or keeps leaves your Mac.
+measures or keeps leaves your Mac. The app's source code is published so that anyone can
+read and audit it: <https://github.com/nathanabrewer/hamsterometer>.
 
 ## What the app reads
 

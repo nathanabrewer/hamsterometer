@@ -112,11 +112,9 @@ needed. The API key is read from `ASC_KEY_ID`, `ASC_ISSUER_ID` and
 6. `scripts/appstore.py submit` sends the version for review. It is released
    automatically once approved.
 
-The landing page, privacy policy and screenshots in `docs/` are published by
-`scripts/publish-site.sh` to the public website repository
-`nathanabrewer/hamsterometer`, which GitHub Pages serves at
-<https://nathanabrewer.github.io/hamsterometer/>. Only those files are
-published, not the source. Support requests go to that repository's Issues.
+GitHub Pages serves `docs/` (landing page, privacy policy, screenshots) from
+the `main` branch at <https://nathanabrewer.github.io/hamsterometer/>.
+Support requests go to this repository's Issues.
 App Privacy in App Store Connect is **Data Not Collected**.
 
 ## Project layout
@@ -128,7 +126,7 @@ Widget/            WidgetKit extension
 Shared/            Palette, sparkline and widget views used by both targets
 scripts/           Icon and store screenshot generators, signing, App Store packaging and API steps
 AppStore/          Store listing text (metadata.json)
-docs/              Screenshots, landing page and privacy policy (published by scripts/publish-site.sh)
+docs/              Screenshots, landing page and privacy policy (served by GitHub Pages)
 project.yml        XcodeGen spec; Hamsterometer.xcodeproj is generated from it
 ```
 
