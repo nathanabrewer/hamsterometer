@@ -1,0 +1,98 @@
+name: Hamsterometer
+options:
+  bundleIdPrefix: com.nathanabrewer
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: 2T95U247C9
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+
+packages:
+  HamsterometerKit:
+    path: HamsterometerKit
+
+targets:
+  Hamsterometer:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes:
+          - "*.entitlements"
+      - path: Shared
+    dependencies:
+      - package: HamsterometerKit
+      - target: HamsterometerWidget
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Hamsterometer
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        NSPrincipalClass: NSApplication
+        # The app uses no encryption beyond what macOS provides, so App Store
+        # Connect needs no export compliance answers for each build.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanabrewer.hamsterometer
+        PRODUCT_NAME: Hamsterometer
+        # The App Store build is sandboxed. `make install` swaps in the
+        # unsandboxed variant for the copy used on this Mac, which adds the
+        # per-process list the sandbox forbids.
+        HAMSTEROMETER_ENTITLEMENTS: Hamsterometer.entitlements
+        CODE_SIGN_ENTITLEMENTS: App/$(HAMSTEROMETER_ENTITLEMENTS)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+
+  HamsterometerWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Widget
+        excludes:
+          - "*.entitlements"
+      - path: Shared
+    dependencies:
+      - package: HamsterometerKit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Hamsterometer
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanabrewer.hamsterometer.widget
+        PRODUCT_NAME: HamsterometerWidget
+        CODE_SIGN_ENTITLEMENTS: Widget/HamsterometerWidget.entitlements
+        SKIP_INSTALL: YES
+
+schemes:
+  Hamsterometer:
+    build:
+      targets:
+        Hamsterometer: all
+    run:
+      config: Debug
+    archive:
+      config: Release
